@@ -39,15 +39,15 @@ function Column:addChild(child)
 end
 
 function Column:scroll(_, y)
-	if self._lowest_point <= self.height + 1 then
+	if (self._lowest_point <= self.height + 1) and self.scroll_y == 0 then
 		return
 	elseif y == 1 then
 		if self.scroll_y < self._lowest_point - (self:getChild(#self.children).height + 1) then
-			Container.scroll(self, 0, y)
+			OrderedContainer.scroll(self, 0, y)
 		end
 	elseif y == -1 then
 		if self.scroll_y > 0 then
-			Container.scroll(self, 0, y)
+			OrderedContainer.scroll(self, 0, y)
 		end
 	end
 end
