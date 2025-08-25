@@ -91,22 +91,6 @@ function Container:draw()
 	end
 end
 
-function Container:scroll(x, y)
-	if x ~= 0 and x ~= 1 and x ~= -1 then
-		error("Invalid x scroll value: " .. tostring(x))
-	end
-	if y ~= 0 and y ~= 1 and y ~= -1 then
-		error("Invalid y scroll value: " .. tostring(y))
-	end
-
-	self.scroll_x = self.scroll_x + x
-	self.scroll_y = self.scroll_y + y
-end
-
-function Container:getScrollPos()
-	return self.scroll_x, self.scroll_y
-end
-
 function Container:setSelected(selected)
 	if type(selected) ~= "boolean" then
 		error("Container:setSelected() expects a boolean value.")

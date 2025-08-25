@@ -12,7 +12,10 @@ function Element:new(x, y, width, height, style)
 	obj.width = width or 1
 	obj.height = height or 1
 
-	obj._window = window.create(Output, obj.x, obj.y, obj.width, obj.height, true)
+	obj._scroll_window = window.create(Output, obj.x, obj.y, obj.width, obj.height, true)
+	obj.scroll_x, obj.scroll_y = 0, 0
+
+	obj._window = window.create(obj._scroll_window, 1, 1, obj.width, obj.height, true)
 
 	obj.style = style or Style:new()
 	if style ~= nil then
@@ -114,6 +117,37 @@ function Element:setSelected(selected)
 	end
 
 	self.selected = selected
+end
+
+function Element:getScrollPos()
+	return self.scroll_x, self.scroll_y
+end
+
+function Element:setScrollPos(x, y)
+	self.scroll_x = x or self.scroll_x
+	self.scroll_y = y or self.scroll_y
+
+	self._window.reposition(self.scroll_x, self.scroll_y)
+end
+
+function Element:panToPos(x, y)
+	self:setScrollPos(x - 1, y - 1)
+end
+
+function Element:scroll(dx, dy)
+	if dx ~= 0 and dx ~= 1 and dx ~= -1 then
+		error("Invalid x scroll value: " .. tostring(dx))
+	end
+	if dy ~= 0 and dy ~= 1 and dy ~= -1 then
+		error("Invalid y scroll value: " .. tostring(dy))
+	end
+
+	self:setScrollPos(self.scroll_x + dx, self.scroll_y + dy)
+end
+
+function Element:setParent(parent)
+	local x, y = self._scroll_window.getPosition()
+	self._scroll_window.reposition(x, y, nil, nil, parent._window)
 end
 
 return Element
